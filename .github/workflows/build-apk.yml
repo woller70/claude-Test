@@ -40,11 +40,11 @@ jobs:
           if-no-files-found: error
 
       - name: Rename APK for release
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         run: cp app/build/outputs/apk/debug/app-debug.apk mein-erster-test.apk
 
       - name: Publish GitHub Release (download link)
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
