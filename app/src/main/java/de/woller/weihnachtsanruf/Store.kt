@@ -73,11 +73,11 @@ class Store(ctx: Context) {
             val out = mutableListOf<Any>()
             fun say(s: String) = s.split(Regex("\\n+|(?<=[.!?])\\s+")).map { it.trim() }
                 .filter { t -> t.any { it.isLetterOrDigit() } }
-                .forEach { out += it.chunked(3500) }
+                .forEach { out.addAll(it.chunked(3500)) }
             var pos = 0
             for (m in PAUSE.findAll(text)) {
                 say(text.substring(pos, m.range.first))
-                out += (m.groupValues[1].toLongOrNull() ?: 3L).coerceIn(1L, 30L) * 1000L
+                out.add((m.groupValues[1].toLongOrNull() ?: 3L).coerceIn(1L, 30L) * 1000L)
                 pos = m.range.last + 1
             }
             say(text.substring(pos))
