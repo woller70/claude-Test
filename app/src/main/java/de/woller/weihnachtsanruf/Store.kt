@@ -71,7 +71,7 @@ class Store(ctx: Context) {
         /** Zerlegt den Text in Sprechstücke (String) und Pausen (Long, Millisekunden). */
         fun parts(text: String): List<Any> {
             val out = mutableListOf<Any>()
-            fun say(s: String) = s.split(Regex("\\n+|(?<=[.!?])\\s+")).map { it.trim() }
+            fun say(s: String) = s.split(Regex("\\n+")).map { it.trim() }
                 .filter { t -> t.any { it.isLetterOrDigit() } }
                 .forEach { out.addAll(it.chunked(3500)) }
             var pos = 0

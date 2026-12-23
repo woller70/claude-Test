@@ -25,6 +25,7 @@ adb shell dumpsys activity activities | grep -i "ResumedActivity" | tee shots/st
 adb shell dumpsys vibrator_manager | head -30 >> shots/state.txt
 tap "Anruf annehmen"; sleep 4; shot 4_gespraech
 tap "Lautsprecher umschalten"; sleep 1; shot 5_lautsprecher
+adb exec-out run-as $PKG cat cache/anruf.wav > shots/anruf.wav
 sleep 45; shot 6_ende
 # zweiter Anruf bei entsperrtem Handy: Banner oben
 adb shell input keyevent 82; adb shell wm dismiss-keyguard

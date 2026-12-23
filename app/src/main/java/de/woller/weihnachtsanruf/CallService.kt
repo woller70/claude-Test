@@ -15,6 +15,7 @@ import android.graphics.drawable.Icon
 import android.media.AudioAttributes
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
+import android.media.MediaPlayer
 import android.media.Ringtone
 import android.media.RingtoneManager
 import android.os.Build
@@ -27,6 +28,7 @@ import android.os.Vibrator
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
+import java.io.File
 
 /** Klingelt, "nimmt ab" und liest den Text vor. Die Anzeige liegt in CallActivity. */
 class CallService : Service() {
@@ -40,7 +42,14 @@ class CallService : Service() {
     private var vibrator: Vibrator? = null
     private var wake: PowerManager.WakeLock? = null
     private var tts: TextToSpeech? = null
-    private var ttsReady = false
+    private var player: MediaPlayer? = null
+    private val items = mutableListOf<Any>()
+    private var waiting = 0
+    private var prepared = false
+    private var sound: File? = null
+    private val voiceAttrs = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
     private var wantSpeak = false
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -132,7 +141,7 @@ class CallService : Service() {
         route()
         show(ongoing())
         listener?.invoke()
-        ui.postDelayed({ wantSpeak = true; speak() }, 1200)
+        ui.postDelayed({ wantSpeak = true; speak() }, 900)
     }
 
     private fun onTts(status: Int) {
@@ -144,30 +153,92 @@ class CallService : Service() {
             return
         }
         if (!store.applyVoice(t)) problem = "Deutsche Stimme fehlt"
-        t.setAudioAttributes(AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+        t.setAudioAttributes(voiceAttrs)
         t.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-            override fun onStart(id: String?) { ui.post { if (state == State.ACTIVE) route() } }
-            override fun onDone(id: String?) {
-                Log.i(TAG, "tts done $id")
-                if (id == LAST) ui.postDelayed({ end(false) }, 1500)
-            }
+            override fun onStart(id: String?) {}
+            override fun onDone(id: String?) = finished(id, true)
             @Deprecated("Deprecated in Java")
-            override fun onError(id: String?) {
-                Log.e(TAG, "tts error $id")
-                if (id == LAST) ui.postDelayed({ end(false) }, 1500)
-            }
+            override fun onError(id: String?) = finished(id, false)
         })
-        ttsReady = true
         Log.i(TAG, "tts ready problem=$problem")
+        prepare(t)
+    }
+
+    /** Schon beim Klingeln alles in Dateien sprechen lassen, damit spaeter nichts abgeschnitten wird. */
+    private fun prepare(t: TextToSpeech) {
+        val dir = File(cacheDir, "tts").apply { deleteRecursively(); mkdirs() }
+        items.clear()
+        items += LEAD
+        Store.parts(store.message).forEachIndexed { i, part ->
+            if (part is Long) items += part
+            else {
+                if (items.last() is File) items += GAP
+                items += File(dir, "f$i.wav")
+            }
+        }
+        items += TAIL
+        val texts = Store.parts(store.message)
+        waiting = texts.count { it is String }
+        if (waiting == 0) { fallback("kein Text"); return }
+        texts.forEachIndexed { i, part ->
+            if (part is String && t.synthesizeToFile(part, null, File(dir, "f$i.wav"), "f$i") != TextToSpeech.SUCCESS)
+                finished("f$i", false)
+        }
+    }
+
+    /** Kommt aus einem Hintergrund-Thread der Sprachausgabe. */
+    private fun finished(id: String?, ok: Boolean) {
+        if (id == LAST) { ui.postDelayed({ end(false) }, 1500); return }
+        if (id?.startsWith("f") != true) return
+        ui.post {
+            if (tts == null || prepared) return@post
+            if (!ok) { fallback("Fehler bei $id"); return@post }
+            if (--waiting > 0) return@post
+            val out = File(cacheDir, "anruf.wav")
+            try {
+                Log.i(TAG, "text prepared ms=${Wav.join(items, out)}")
+                sound = out
+                prepared = true
+                speak()
+            } catch (e: Exception) {
+                fallback(e.toString())
+            }
+        }
+    }
+
+    private fun fallback(why: String) {
+        Log.w(TAG, "live speech: $why")
+        sound = null
+        prepared = true
+        tts?.stop()
         speak()
     }
 
     private fun speak() {
-        val t = tts ?: return
-        if (!ttsReady || !wantSpeak || state != State.ACTIVE) return
+        if (!prepared || !wantSpeak || state != State.ACTIVE) return
         wantSpeak = false
+        val f = sound
+        if (f == null) { speakLive(); return }
+        try {
+            player = MediaPlayer().apply {
+                setAudioAttributes(voiceAttrs)
+                setDataSource(f.path)
+                setOnCompletionListener { Log.i(TAG, "playback done"); ui.postDelayed({ end(false) }, 800) }
+                setOnErrorListener { _, what, extra -> Log.e(TAG, "player $what $extra"); end(false); true }
+                prepare()
+                start()
+            }
+            Log.i(TAG, "playback start")
+        } catch (e: Exception) {
+            Log.e(TAG, "player", e)
+            player?.release(); player = null
+            speakLive()
+        }
+    }
+
+    /** Reserve, falls die Sprachausgabe keine Dateien schreiben kann. */
+    private fun speakLive() {
+        val t = tts ?: return
         Store.parts(store.message).forEachIndexed { i, part ->
             if (part is Long) t.playSilentUtterance(part, TextToSpeech.QUEUE_ADD, "p$i")
             else t.speak(part as String, TextToSpeech.QUEUE_ADD, null, "s$i")
@@ -193,6 +264,7 @@ class CallService : Service() {
         stopRinging()
         ui.removeCallbacksAndMessages(null)
         tts?.stop(); tts?.shutdown(); tts = null
+        player?.release(); player = null
         if (wasActive) {
             @Suppress("DEPRECATION")
             if (Build.VERSION.SDK_INT >= 31) audio.clearCommunicationDevice() else audio.isSpeakerphoneOn = false
@@ -264,6 +336,9 @@ class CallService : Service() {
         const val HANGUP = "HANGUP"
         const val SPEAKER = "SPEAKER"
         private const val LAST = "last"
+        private const val LEAD = 600L // Stille vorweg, bis der Hoerer wirklich an ist
+        private const val GAP = 250L
+        private const val TAIL = 500L
         private const val ID = 24
         private const val CH_RING = "ring"
         private const val CH_INFO = "info"
