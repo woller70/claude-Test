@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MeinErsterTest"
+rootProject.name = "Weihnachtsanruf"
 include(":app")

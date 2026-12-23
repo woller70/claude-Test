@@ -1,18 +1,7 @@
-# claude-Test – „Mein erster Test“
+# Weihnachtsanruf
 
-Kleine Android-Test-App in **Kotlin** mit **Jetpack Compose (Material 3)**.
+Wecker, der wie ein eingehender Anruf aussieht. Zur eingestellten Zeit klingelt das Handy mit dem
+eingestellten Klingelton, nach dem Abnehmen liest die Sprachausgabe den eingegebenen Text vor.
+Es findet kein echter Anruf statt, die App braucht kein Internet.
 
-## Funktionen
-1. Großer Zähler mit den Buttons **+1**, **-1** und **Zurücksetzen**.
-2. Button **„Zufallsfarbe & Gruß“**: wechselt die Kartenfarbe mit sanfter Animation und zeigt einen zufälligen motivierenden Spruch.
-3. Textfeld mit Live-Vorschau des eingetippten Texts.
-
-## Bauen
-```bash
-./gradlew assembleDebug
-```
-Die APK liegt danach unter `app/build/outputs/apk/debug/app-debug.apk`.
-
-## CI
-Der Workflow `.github/workflows/build-apk.yml` baut bei jedem Push auf `main` und bei Pull Requests
-die Debug-APK und lädt sie als Artifact **app-debug** hoch (Actions → Run → Artifacts).
+Die APK baut `.github/workflows/build-apk.yml` und legt sie als Release ab.

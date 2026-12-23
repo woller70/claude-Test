@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:gravity="center_horizontal" android:orientation="vertical" android:padding="24dp">
+
+    <TextView android:id="@+id/state" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="40dp" android:gravity="center" android:textColor="#D5E0EC" android:textSize="17sp" />
+    <TextView android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:gravity="center" android:maxLines="2" android:textColor="#FFFFFF" android:textSize="34sp" />
+    <TextView android:id="@+id/sub" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:gravity="center" android:textColor="#D5E0EC" android:textSize="17sp" />
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ImageView android:layout_width="170dp" android:layout_height="170dp" android:layout_gravity="center"
+            android:importantForAccessibility="no" android:src="@drawable/santa" />
+    </FrameLayout>
+
+    <LinearLayout android:id="@+id/tools" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="36dp" android:gravity="center" android:visibility="invisible">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <ImageButton android:id="@+id/mute" android:layout_width="64dp" android:layout_height="64dp" android:background="@drawable/circle_off" android:contentDescription="Stummschalten" android:src="@drawable/ic_mic" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Stumm" android:textColor="#FFFFFF" android:textSize="14sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <ImageButton android:id="@+id/speaker" android:layout_width="64dp" android:layout_height="64dp" android:background="@drawable/circle_off" android:contentDescription="Lautsprecher umschalten" android:src="@drawable/ic_speaker" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Lautsprecher" android:textColor="#FFFFFF" android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="32dp" android:gravity="center">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <ImageButton android:id="@+id/decline" android:layout_width="76dp" android:layout_height="76dp" android:background="@drawable/circle_red" android:contentDescription="Auflegen" android:src="@drawable/ic_hangup" />
+            <TextView android:id="@+id/declineLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Ablehnen" android:textColor="#FFFFFF" android:textSize="14sp" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/acceptBox" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <ImageButton android:id="@+id/accept" android:layout_width="76dp" android:layout_height="76dp" android:background="@drawable/circle_green" android:contentDescription="Anruf annehmen" android:src="@drawable/ic_call" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Annehmen" android:textColor="#FFFFFF" android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

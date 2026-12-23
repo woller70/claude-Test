@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp"
+        android:focusableInTouchMode="true" android:descendantFocusability="beforeDescendants">
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Weihnachtsanruf" android:textColor="#B3261E" android:textSize="28sp" android:textStyle="bold" />
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:textColor="#201A19" android:textSize="16sp" />
+
+        <Button android:id="@+id/fix" style="@style/Btn" android:background="@drawable/btn_soft"
+            android:textColor="#7A1610" android:visibility="gone" />
+
+        <TextView style="@style/Label" android:text="Wer ruft an?" />
+        <EditText android:id="@+id/name" style="@style/Field" android:inputType="textCapWords" android:maxLines="1" />
+        <TextView style="@style/Label" android:text="Zeile unter dem Namen" />
+        <EditText android:id="@+id/sub" style="@style/Field" android:inputType="textCapSentences" android:maxLines="1" />
+
+        <TextView style="@style/Label" android:text="Text, der vorgelesen wird" />
+        <EditText android:id="@+id/message" style="@style/Field" android:gravity="top"
+            android:inputType="textMultiLine|textCapSentences" android:minLines="6" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:text="Mit [Pause] wartet die Stimme 3 Sekunden auf eine Antwort, mit [Pause 6] sechs Sekunden."
+            android:textColor="#5B4B48" android:textSize="13sp" />
+
+        <TextView style="@style/Label" android:text="Stimme" />
+        <Spinner android:id="@+id/voice" style="@style/Field" />
+        <TextView style="@style/Label" android:text="Tonhöhe (links tiefer)" />
+        <SeekBar android:id="@+id/pitch" android:layout_width="match_parent" android:layout_height="48dp" android:max="100" />
+        <TextView style="@style/Label" android:text="Tempo (links langsamer)" android:layout_marginTop="4dp" />
+        <SeekBar android:id="@+id/rate" android:layout_width="match_parent" android:layout_height="48dp" android:max="100" />
+        <Button android:id="@+id/listen" style="@style/Btn" android:background="@drawable/btn_soft" android:textColor="#7A1610" android:text="Stimme anhören" />
+
+        <Switch android:id="@+id/speaker" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:minHeight="48dp" android:text="Nach dem Abnehmen gleich Lautsprecher an" android:textColor="#201A19" android:textSize="16sp" />
+        <Switch android:id="@+id/loud" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:text="Auch klingeln, wenn das Handy lautlos ist" android:textColor="#201A19" android:textSize="16sp" />
+
+        <TextView style="@style/Label" android:text="Wann soll es klingeln?" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:id="@+id/date" style="@style/Btn" android:layout_width="0dp" android:layout_weight="3" android:layout_marginEnd="8dp" android:background="@drawable/field_bg" android:textColor="#201A19" />
+            <Button android:id="@+id/time" style="@style/Btn" android:layout_width="0dp" android:layout_weight="2" android:background="@drawable/field_bg" android:textColor="#201A19" />
+        </LinearLayout>
+
+        <Button android:id="@+id/plan" style="@style/Btn" android:background="@drawable/btn_primary" android:textColor="#FFFFFF" android:text="Anruf planen" />
+        <Button android:id="@+id/cancel" style="@style/Btn" android:background="@drawable/btn_soft" android:textColor="#7A1610" android:text="Geplanten Anruf löschen" android:visibility="gone" />
+        <Button android:id="@+id/test" style="@style/Btn" android:background="@drawable/btn_soft" android:textColor="#7A1610" android:text="Testanruf in 10 Sekunden" />
+    </LinearLayout>
+</ScrollView>

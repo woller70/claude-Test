@@ -1,11 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!-- Einfaches Plus-Symbol als Icon -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M48,34h12v14h14v12h-14v14h-12v-14h-14v-12h14z" />
-</vector>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><group android:pivotX="54" android:pivotY="54" android:scaleX="0.68" android:scaleY="0.68"><path android:fillColor="#F4C9A8" android:pathData="M34,50h40v22a20,20 0,0 1,-40 0z"/><path android:fillColor="#FFFFFF" android:pathData="M30,56c0,34 12,40 24,40s24,-6 24,-40c-4,8 -10,10 -14,9 -4,-3 -16,-3 -20,0 -4,1 -10,-1 -14,-9z"/><path android:fillColor="#B3261E" android:pathData="M48,74q6,6 12,0z"/><path android:fillColor="#E89A86" android:pathData="M54,60m-4.5,0a4.5,4.5 0,1 1,9 0a4.5,4.5 0,1 1,-9 0"/><path android:fillColor="#2B2320" android:pathData="M45,54m-2.4,0a2.4,2.4 0,1 1,4.8 0a2.4,2.4 0,1 1,-4.8 0M63,54m-2.4,0a2.4,2.4 0,1 1,4.8 0a2.4,2.4 0,1 1,-4.8 0"/><path android:fillColor="#C62828" android:pathData="M32,44c2,-22 20,-32 44,-22 6,3 8,9 8,16l-8,-6c1,4 1,8 0,12z"/><path android:fillColor="#FFFFFF" android:pathData="M32,40h44a5,5 0,0 1,0 10h-44a5,5 0,0 1,0 -10zM84,41m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0"/></group></vector>
