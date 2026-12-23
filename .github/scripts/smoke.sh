@@ -18,7 +18,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 adb logcat -c
 adb shell am start -W -n $PKG/.MainActivity; sleep 8; shot 1_main
-for i in 1 2 3 4; do adb shell input swipe 160 500 160 100 200; done; sleep 2; shot 2_main_unten
+for i in 1 2 3 4 5 6; do adb shell input swipe 8 560 8 80 400; done; sleep 2; shot 2_main_unten
 tap "Testanruf in 10 Sekunden"; sleep 1
 adb shell input keyevent 26; sleep 14; shot 3_klingelt
 adb shell dumpsys activity activities | grep -i "ResumedActivity" | tee shots/state.txt
@@ -30,7 +30,7 @@ sleep 45; shot 6_ende
 # zweiter Anruf bei entsperrtem Handy: Banner oben
 adb shell input keyevent 82; adb shell wm dismiss-keyguard
 adb shell am start -W -n $PKG/.MainActivity; sleep 3
-for i in 1 2 3 4; do adb shell input swipe 160 500 160 100 200; done; sleep 1
+for i in 1 2 3 4 5 6; do adb shell input swipe 8 560 8 80 400; done; sleep 1
 tap "Testanruf in 10 Sekunden"; adb shell input keyevent 3; sleep 13; shot 7_banner
 adb logcat -d -s Weihnachtsanruf:V AndroidRuntime:E ActivityTaskManager:I > shots/log.txt
 cat shots/log.txt | tail -60
