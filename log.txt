@@ -1,0 +1,20 @@
+--------- beginning of system
+12-23 19:29:26.243   522   535 W ActivityTaskManager: callingPackage for (uid=2000, pid=2733) has no WPC
+12-23 19:29:26.395   522   535 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=de.woller.weihnachtsanruf/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-23 19:29:27.193   522   596 W ActivityTaskManager: takeTaskSnapshot: taskId=8 not found or not visible
+12-23 19:29:28.396   522   536 I ActivityTaskManager: START u0 {act=android.content.pm.action.REQUEST_PERMISSIONS pkg=com.google.android.permissioncontroller cmp=com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+--------- beginning of main
+12-23 19:29:29.618   522   539 I ActivityTaskManager: Displayed com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity for user 0: +3s304ms
+12-23 19:29:56.549  2774  2774 I Weihnachtsanruf: ringtone uri=content://media/internal/audio/media/36?title=Flutey%20Phone&canonical=1 playing=true
+12-23 19:29:56.583   522  2653 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=de.woller.weihnachtsanruf/.CallActivity} with LAUNCH_SINGLE_INSTANCE from uid 10192 (realCallingUid=10167) (BAL_ALLOW_PENDING_INTENT) result code=0
+12-23 19:29:56.999   522   539 I ActivityTaskManager: Displayed de.woller.weihnachtsanruf/.CallActivity for user 0: +396ms
+12-23 19:29:58.329  2774  2774 I Weihnachtsanruf: tts ready problem=null
+12-23 19:30:04.475  2774  2774 I Weihnachtsanruf: text prepared ms=38391
+12-23 19:30:05.324  2774  2774 I Weihnachtsanruf: playback start
+12-23 19:30:13.038   522  2653 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{f66e95 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
+12-23 19:30:44.037  2774  2774 I Weihnachtsanruf: playback done
+12-23 19:30:58.071   522  1987 W ActivityTaskManager: callingPackage for (uid=2000, pid=5931) has no WPC
+12-23 19:30:58.074   522  1987 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=de.woller.weihnachtsanruf/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-23 19:31:06.886   522   540 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-23 19:31:16.916  2774  2774 I Weihnachtsanruf: ringtone uri=content://media/internal/audio/media/36?title=Flutey%20Phone&canonical=1 playing=true
+12-23 19:31:17.674  2774  2774 I Weihnachtsanruf: tts ready problem=null
